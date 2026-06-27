@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista Beauty Parlour - Where Beauty Meets Perfection</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Owl Carousel CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --secondary-gold: #f4e4a6;
+            --rose-gold: #e8b4b8;
+            --deep-purple: #4a1c40;
+            --soft-pink: #f8e8e8;
+            --charcoal: #2c2c2c;
+            --white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #d4af37 0%, #f4e4a6 100%);
+            --gradient-secondary: linear-gradient(135deg, #e8b4b8 0%, #f8e8e8 100%);
+            --gradient-dark: linear-gradient(135deg, #4a1c40 0%, #2c2c2c 100%);
+            --shadow-soft: 0 10px 40px rgba(212, 175, 55, 0.15);
+            --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cinzel', serif;
+        }
+
+        .cursive-text {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--soft-pink);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--charcoal) !important;
+            margin: 0 15px;
+            padding: 10px 0 !important;
+            position: relative;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::before,
+        .navbar-nav .nav-link.active::before {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        /* Hero Carousel */
+        .hero-carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-slide-1 {
+            background: var(--gradient-primary),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="30%"><stop offset="0%" style="stop-color:%23fff;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23d4af37;stop-opacity:0.05"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/><circle cx="200" cy="200" r="150" fill="%23fff" opacity="0.05"/><circle cx="800" cy="400" r="200" fill="%23fff" opacity="0.03"/><circle cx="400" cy="800" r="180" fill="%23fff" opacity="0.04"/></svg>');
+        }
+
+        .hero-slide-2 {
+            background: var(--gradient-secondary),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23e8b4b8;stop-opacity:0.3"/><stop offset="100%" style="stop-color:%23f8e8e8;stop-opacity:0.1"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23b)"/><path d="M0,300 Q250,200 500,300 T1000,300 V1000 H0 Z" fill="%23fff" opacity="0.1"/></svg>');
+        }
+
+        .hero-slide-3 {
+            background: var(--gradient-dark),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="c" cx="70%" cy="30%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.2"/><stop offset="100%" style="stop-color:%234a1c40;stop-opacity:0.05"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23c)"/><polygon points="0,0 1000,200 1000,1000 0,800" fill="%23d4af37" opacity="0.1"/></svg>');
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-buttons {
+            animation: slideInUp 1s ease-out 0.9s both;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Owl Carousel Navigation */
+        .hero-carousel .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            padding: 0 30px;
+            z-index: 3;
+        }
+
+        .hero-carousel .owl-nav button {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-carousel .owl-nav button:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: scale(1.1);
+        }
+
+        .hero-carousel .owl-nav .owl-prev {
+            left: 0;
+        }
+
+        .hero-carousel .owl-nav .owl-next {
+            right: 0;
+        }
+
+        .hero-carousel .owl-dots {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            z-index: 3;
+        }
+
+        .hero-carousel .owl-dots .owl-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-carousel .owl-dots .owl-dot.active,
+        .hero-carousel .owl-dots .owl-dot:hover {
+            background: var(--primary-gold);
+            transform: scale(1.2);
+        }
+
+        /* Buttons */
+        .btn-luxury {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-luxury:hover::before {
+            left: 100%;
+        }
+
+        .btn-luxury:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+            color: white;
+        }
+
+        .btn-outline-luxury {
+            background: transparent;
+            border: 2px solid var(--primary-gold);
+            padding: 16px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-gold);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-luxury:hover {
+            background: var(--primary-gold);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 120px 0;
+            background: var(--soft-pink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="%23d4af37" opacity="0.1"/><circle cx="90" cy="20" r="1.5" fill="%23e8b4b8" opacity="0.1"/><circle cx="20" cy="90" r="1.2" fill="%23d4af37" opacity="0.1"/><circle cx="80" cy="80" r="0.8" fill="%23e8b4b8" opacity="0.1"/></svg>');
+            background-size: 200px 200px;
+            opacity: 0.5;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.95;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .service-card * {
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover * {
+            color: white !important;
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.5rem;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(180deg) scale(1.2);
+            background: white;
+            color: var(--primary-gold);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .service-description {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Services Carousel */
+        .services-carousel {
+            padding: 0 15px;
+        }
+
+        .services-carousel .owl-nav {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .services-carousel .owl-nav button {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .services-carousel .owl-nav button:hover {
+            background: var(--charcoal);
+            transform: scale(1.1);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .about-content {
+            margin-bottom: 50px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .about-stats {
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-item {
+            margin-bottom: 30px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 120px 0;
+            background: var(--soft-pink);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 350px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(212, 175, 55, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+            color: white;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .gallery-description {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Gallery Carousel */
+        .gallery-carousel .owl-nav {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .gallery-carousel .owl-nav button {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-carousel .owl-nav button:hover {
+            background: var(--charcoal);
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 120px 0;
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            margin: 20px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 8rem;
+            color: var(--primary-gold);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+
+        .author-info h5 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .author-info small {
+            color: var(--primary-gold);
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-carousel .owl-nav {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .testimonials-carousel .owl-nav button {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonials-carousel .owl-nav button:hover {
+            background: white;
+            color: var(--charcoal);
+            transform: scale(1.1);
+        }
+
+        .testimonials-carousel .owl-dots {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .testimonials-carousel .owl-dots .owl-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonials-carousel .owl-dots .owl-dot.active,
+        .testimonials-carousel .owl-dots .owl-dot:hover {
+            background: var(--primary-gold);
+            transform: scale(1.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 120px 0;
+            background: var(--gradient-secondary);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 25px;
+            padding: 60px;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .contact-info {
+            padding: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 25px;
+        }
+
+        .contact-details h5 {
+            margin-bottom: 5px;
+            color: var(--charcoal);
+        }
+
+        .contact-details p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 15px;
+            padding: 18px 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-soft);
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            padding-top: 30px;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.8rem;
+            }
+            
+            .hero-carousel .owl-nav {
+                padding: 0 15px;
+            }
+            
+            .hero-carousel .owl-nav button {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+            
+            .service-card,
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+            
+            .contact-form,
+            .contact-info {
+                padding: 40px 30px;
+            }
+            
+            .about-stats {
+                padding: 30px 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn-luxury,
+            .btn-outline-luxury {
+                padding: 15px 30px;
+                font-size: 0.9rem;
+            }
+            
+            .service-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .gallery-image {
+                height: 250px;
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-forward forwards;
+        }
+
+        .animate-slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s ease-forward forwards;
+        }
+
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideLeft 0.8s ease-forward forwards;
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideRight 0.8s ease-forward forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element-2 {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element-3 {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="spinner"></div>
+            <h4 class="cursive-text">Bella Vista</h4>
+            <p>Loading Beauty...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-crown me-2"></i>Bella Vista
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel Section -->
+    <section id="home" class="hero-carousel">
+        <div class="owl-carousel owl-theme" id="heroCarousel">
+            
+            <!-- Slide 1 -->
+            <div class="hero-slide hero-slide-1">
+                <div class="hero-overlay"></div>
+                <div class="floating-element floating-element-1">
+                    <i class="fas fa-spa fa-3x"></i>
+                </div>
+                <div class="floating-element floating-element-2">
+                    <i class="fas fa-cut fa-2x"></i>
+                </div>
+                <div class="floating-element floating-element-3">
+                    <i class="fas fa-heart fa-2x"></i>
+                </div>
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="section-subtitle cursive-text">Welcome to Luxury</p>
+                        <h1>Transform Your Beauty</h1>
+                        <p class="hero-subtitle">Where Elegance Meets Perfection</p>
+                        <p class="hero-description">Experience the pinnacle of beauty and wellness with our premium treatments, expert stylists, and world-class facilities designed to bring out your natural radiance.</p>
+                        <div class="hero-buttons">
+                            <a href="#services" class="btn-luxury me-3">Explore Services</a>
+                            <a href="#contact" class="btn-outline-luxury">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide hero-slide-2">
+                <div class="hero-overlay"></div>
+                <div class="floating-element floating-element-1">
+                    <i class="fas fa-palette fa-3x"></i>
+                </div>
+                <div class="floating-element floating-element-2">
+                    <i class="fas fa-hand-sparkles fa-2x"></i>
+                </div>
+                <div class="floating-element floating-element-3">
+                    <i class="fas fa-crown fa-2x"></i>
+                </div>
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="section-subtitle cursive-text">Premium Treatments</p>
+                        <h1>Luxury Redefined</h1>
+                        <p class="hero-subtitle">Professional Beauty Services</p>
+                        <p class="hero-description">From rejuvenating facials to stunning makeovers, our certified experts use only the finest products and cutting-edge techniques to ensure exceptional results.</p>
+                        <div class="hero-buttons">
+                            <a href="#gallery" class="btn-luxury me-3">View Gallery</a>
+                            <a href="#about" class="btn-outline-luxury">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide hero-slide-3">
+                <div class="hero-overlay"></div>
+                <div class="floating-element floating-element-1">
+                    <i class="fas fa-star fa-3x"></i>
+                </div>
+                <div class="floating-element floating-element-2">
+                    <i class="fas fa-gem fa-2x"></i>
+                </div>
+                <div class="floating-element floating-element-3">
+                    <i class="fas fa-magic fa-2x"></i>
+                </div>
+                <div class="container">
+                    <div class="hero-content">
+                        <p class="section-subtitle cursive-text">15+ Years Experience</p>
+                        <h1>Your Beauty Journey</h1>
+                        <p class="hero-subtitle">Trusted by Thousands</p>
+                        <p class="hero-description">Join thousands of satisfied clients who have experienced the magic of our personalized beauty treatments and exceptional customer service.</p>
+                        <div class="hero-buttons">
+                            <a href="#testimonials" class="btn-luxury me-3">Client Stories</a>
+                            <a href="#contact" class="btn-outline-luxury">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <p class="section-subtitle cursive-text">What We Offer</p>
+                <h2>Premium Services</h2>
+                <p class="section-description">Indulge in our comprehensive range of beauty and wellness treatments designed to enhance your natural beauty</p>
+            </div>
+
+            <div class="services-carousel owl-carousel owl-theme">
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h4 class="service-title">Hair Styling & Coloring</h4>
+                    <p class="service-description">Transform your look with our expert hair styling, cutting, and coloring services. From classic cuts to trendy styles, we create the perfect look for you.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h4 class="service-title">Facial Treatments</h4>
+                    <p class="service-description">Rejuvenate your skin with our luxury facial treatments, anti-aging therapies, and customized skincare solutions for a radiant, youthful glow.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h4 class="service-title">Nail Art & Care</h4>
+                    <p class="service-description">Pamper your hands and feet with our premium manicure, pedicure services, and creative nail art designs that complete your perfect look.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4 class="service-title">Makeup Artistry</h4>
+                    <p class="service-description">Professional makeup services for special occasions, bridal looks, photoshoots, and everyday glamour by our certified makeup artists.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 class="service-title">Spa & Wellness</h4>
+                    <p class="service-description">Relax and rejuvenate with our therapeutic massages, body treatments, and wellness therapies designed for complete mind-body restoration.</p>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4 class="service-title">Eyebrow & Lash</h4>
+                    <p class="service-description">Define your features with our eyebrow threading, tinting, lash extensions, and lash lift services for perfectly framed eyes.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <p class="section-subtitle cursive-text">Our Story</p>
+                        <h2>About Bella Vista</h2>
+                        <p class="about-text">
+                            With over 15 years of excellence in the beauty industry, Bella Vista has established itself as the premier destination for luxury beauty treatments. Our journey began with a simple vision: to create a sanctuary where beauty, wellness, and artistry converge.
+                        </p>
+                        <p class="about-text">
+                            Our team of certified professionals combines traditional techniques with modern innovations, using only the finest products and state-of-the-art equipment. We believe that every client deserves personalized attention and exceptional service.
+                        </p>
+                        <p class="about-text">
+                            At Bella Vista, we don't just enhance your beauty – we celebrate it. Our commitment to excellence and passion for perfection has made us the trusted choice for thousands of satisfied clients.
+                        </p>
+                        <a href="#contact" class="btn-luxury">Schedule Consultation</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-stats">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="15">0</span>
+                                    <span class="stat-label">Years Experience</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="5000">0</span>
+                                    <span class="stat-label">Happy Clients</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="25">0</span>
+                                    <span class="stat-label">Expert Staff</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="50">0</span>
+                                    <span class="stat-label">Services</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <p class="section-subtitle cursive-text">Our Work</p>
+                <h2>Beauty Gallery</h2>
+                <p class="section-description">Discover the artistry and transformations created by our skilled professionals</p>
+            </div>
+
+            <div class="gallery-carousel owl-carousel owl-theme">
+                
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-image">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Hair Transformation</h4>
+                        <p class="gallery-description">Stunning hair makeover with professional coloring and styling</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-image" style="background: var(--gradient-secondary);">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Facial Glow</h4>
+                        <p class="gallery-description">Radiant skin after our signature facial treatment</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-image" style="background: var(--gradient-dark);">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Makeup Artistry</h4>
+                        <p class="gallery-description">Professional bridal makeup for the perfect day</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #e8b4b8 0%, #d4af37 100%);">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Nail Art Design</h4>
+                        <p class="gallery-description">Creative nail art with intricate designs and patterns</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #4a1c40 0%, #e8b4b8 100%);">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Eyebrow Shaping</h4>
+                        <p class="gallery-description">Perfect eyebrow threading and tinting service</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #f4e4a6 0%, #4a1c40 100%);">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4 class="gallery-title">Wellness Spa</h4>
+                        <p class="gallery-description">Relaxing spa treatments for complete rejuvenation</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <p class="section-subtitle cursive-text" style="color: var(--primary-gold);">Client Love</p>
+                <h2 style="color: white;">What They Say</h2>
+                <p class="section-description" style="color: #ccc;">Real experiences from our valued clients who trust us with their beauty</p>
+            </div>
+
+            <div class="testimonials-carousel owl-carousel owl-theme">
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">"Absolutely incredible experience! The staff at Bella Vista are true artists. My hair transformation exceeded all expectations. I've never felt more beautiful and confident!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SA</div>
+                        <div class="author-info">
+                            <h5>Sarah Anderson</h5>
+                            <small>Regular Client</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-text">"The attention to detail and personalized service makes Bella Vista truly special. From the moment you walk in, you feel pampered and valued. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h5>Maria Johnson</h5>
+                            <small>VIP Member</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <p class="testimonial-text">"My wedding makeup was absolutely flawless! The team understood my vision perfectly and created a look that was both elegant and timeless. Thank you for making my day perfect!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EB</div>
+                        <div class="author-info">
+                            <h5>Emily Brown</h5>
+                            <small>Bridal Client</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <p class="testimonial-text">"The spa treatments here are divine! I leave feeling completely refreshed and rejuvenated. The ambiance, service, and results are all top-notch. My go-to place for relaxation!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LW</div>
+                        <div class="author-info">
+                            <h5>Lisa Wilson</h5>
+                            <small>Spa Enthusiast</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <p class="section-subtitle cursive-text">Get In Touch</p>
+                <h2>Book Your Appointment</h2>
+                <p class="section-description">Ready to transform your beauty? Contact us today and let our experts create the perfect look for you</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Visit Our Salon</h4>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Address</h5>
+                                <p>123 Beauty Avenue, Luxury District<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Phone</h5>
+                                <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Email</h5>
+                                <p>info@bellavista.com<br>appointments@bellavista.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h5>Hours</h5>
+                                <p>Mon-Sat: 9:00 AM - 8:00 PM<br>Sunday: 11:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="contact-form">
+                        <h4 class="mb-4">Book Your Appointment</h4>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" class="form-control" placeholder="Your Phone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="date" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <select class="form-control" required>
+                                        <option value="">Select Service</option>
+                                        <option value="hair">Hair Styling & Coloring</option>
+                                        <option value="facial">Facial Treatments</option>
+                                        <option value="nails">Nail Art & Care</option>
+                                        <option value="makeup">Makeup Artistry</option>
+                                        <option value="spa">Spa & Wellness</option>
+                                        <option value="eyebrow">Eyebrow & Lash</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <select class="form-control" required>
+                                        <option value="">Preferred Time</option>
+                                        <option value="morning">Morning (9AM-12PM)</option>
+                                        <option value="afternoon">Afternoon (12PM-4PM)</option>
+                                        <option value="evening">Evening (4PM-8PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Additional Message or Special Requests"></textarea>
+                            </div>
+                            <button type="submit" class="btn-luxury w-100">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">Bella Vista</div>
+                    <p class="footer-description">
+                        Your premier destination for luxury beauty treatments. We bring out the best in you with our expert services, world-class facilities, and personalized care that makes every visit extraordinary.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4" style="color: var(--primary-gold);">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4" style="color: var(--primary-gold);">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Hair Styling & Coloring</a></li>
+                        <li><a href="#">Facial Treatments</a></li>
+                        <li><a href="#">Nail Art & Care</a></li>
+                        <li><a href="#">Makeup Artistry</a></li>
+                        <li><a href="#">Spa & Wellness</a></li>
+                        <li><a href="#">Eyebrow & Lash</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4" style="color: var(--primary-gold);">Newsletter</h5>
+                    <p class="footer-description">Subscribe to get updates on special offers, beauty tips, and exclusive promotions.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email Address" style="border-radius: 25px 0 0 25px; border: none; padding: 15px 20px;">
+                            <button class="btn-luxury" type="submit" style="border-radius: 0 25px 25px 0; padding: 15px 25px;">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@bellavista.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p>&copy; 2024 Bella Vista Beauty Parlour. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="me-3" style="color: #ccc; text-decoration: none;">Privacy Policy</a>
+                        <a href="#" class="me-3" style="color: #ccc; text-decoration: none;">Terms of Service</a>
+                        <a href="#" style="color: #ccc; text-decoration: none;">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn-luxury" style="position: fixed; bottom: 30px; right: 30px; z-index: 1000; border-radius: 50%; width: 60px; height: 60px; display: none;">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').classList.add('fade-out');
+                setTimeout(function() {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                backToTop.style.display = 'block';
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Back to top button
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Active navigation link
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize Hero Carousel
+        $(document).ready(function(){
+            $("#heroCarousel").owlCarousel({
+                items: 1,
+                loop: true,
+                dots: true,
+                nav: true,
+                autoplay: true,
+                autoplayTimeout: 6000,
+                autoplayHoverPause: true,
+                animateOut: 'fadeOut',
+                animateIn: 'fadeIn',
+                navText: ['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+                smartSpeed: 1000,
+                responsive: {
+                    0: {
+                        nav: false,
+                        dots: true
+                    },
+                    768: {
+                        nav: true,
+                        dots: true
+                    }
+                }
+            });
+
+            // Services Carousel
+            $(".services-carousel").owlCarousel({
+                items: 3,
+                loop: true,
+                dots: false,
+                nav: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                autoplayHoverPause: true,
+                navText: ['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+                margin: 30,
+                smartSpeed: 800,
+                responsive: {
+                    0: {
+                        items: 1,
+                        nav: false,
+                        dots: true
+                    },
+                    768: {
+                        items: 2,
+                        nav: true,
+                        dots: false
+                    },
+                    1024: {
+                        items: 3,
+                        nav: true,
+                        dots: false
+                    }
+                }
+            });
+
+            // Gallery Carousel
+            $(".gallery-carousel").owlCarousel({
+                items: 3,
+                loop: true,
+                dots: false,
+                nav: true,
+                autoplay: true,
+                autoplayTimeout: 3500,
+                autoplayHoverPause: true,
+                navText: ['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+                margin: 30,
+                smartSpeed: 800,
+                responsive: {
+                    0: {
+                        items: 1,
+                        nav: false,
+                        dots: true
+                    },
+                    768: {
+                        items: 2,
+                        nav: true,
+                        dots: false
+                    },
+                    1024: {
+                        items: 3,
+                        nav: true,
+                        dots: false
+                    }
+                }
+            });
+
+            // Testimonials Carousel
+            $(".testimonials-carousel").owlCarousel({
+                items: 2,
+                loop: true,
+                dots: true,
+                nav: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                navText: ['<i class="fas fa-chevron-left"></i>', '<i class="fas fa-chevron-right"></i>'],
+                margin: 30,
+                smartSpeed: 800,
+                responsive: {
+                    0: {
+                        items: 1,
+                        nav: false,
+                        dots: true
+                    },
+                    768: {
+                        items: 1,
+                        nav: true,
+                        dots: true
+                    },
+                    1024: {
+                        items: 2,
+                        nav: true,
+                        dots: true
+                    }
+                }
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * (end - start) + start);
+                element.innerHTML = currentValue + (end >= 1000 ? '+' : '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger counter animation when about section is visible
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, 0, target, 2000);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const aboutSection = document.querySelector('.about-section');
+        if (aboutSection) {
+            counterObserver.observe(aboutSection);
+        }
+
+        // Form submission with animation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            const originalClass = submitBtn.className;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Booking...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Appointment Booked!';
+                submitBtn.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.className = originalClass;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                    this.reset();
+                    
+                    // Show success message
+                    alert('Thank you! Your appointment request has been submitted. We will contact you shortly to confirm your booking.');
+                }, 2000);
+            }, 1500);
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button');
+            const originalHTML = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                    this.reset();
+                    alert('Thank you for subscribing to our newsletter!');
+                }, 1000);
+            }, 1000);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroSlides = document.querySelectorAll('.hero-slide');
+            
+            heroSlides.forEach(slide => {
+                const speed = 0.5;
+                slide.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.service-card, .gallery-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-20px) scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add pulse animation to important elements
+        setInterval(function() {
+            const pulseElements = document.querySelectorAll('.btn-luxury');
+            pulseElements.forEach(element => {
+                element.classList.add('pulse');
+                setTimeout(() => {
+                    element.classList.remove('pulse');
+                }, 1000);
+            });
+        }, 5000);
+
+        // Add floating animation delay for better performance
+        document.addEventListener('DOMContentLoaded', function() {
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((element, index) => {
+                element.style.animationDelay = (index * 2) + 's';
+            });
+        });
+
+        // Typing effect for hero titles
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            element.style.borderRight = '2px solid white';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    setTimeout(() => {
+                        element.style.borderRight = 'none';
+                    }, 500);
+                }
+            }
+            typing();
+        }
+
+        // Initialize typing effect when carousel changes
+        $('#heroCarousel').on('changed.owl.carousel', function(event) {
+            setTimeout(() => {
+                const activeSlide = document.querySelector('.owl-item.active .hero-content h1');
+                if (activeSlide) {
+                    const originalText = activeSlide.textContent;
+                    typeWriter(activeSlide, originalText, 100);
+                }
+            }, 500);
+        });
+
+        // Add scroll progress indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            
+            // Create progress bar if it doesn't exist
+            let progressBar = document.getElementById('scrollProgress');
+            if (!progressBar) {
+                progressBar = document.createElement('div');
+                progressBar.id = 'scrollProgress';
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: ${scrollPercent}%;
+                    height: 4px;
+                    background: var(--gradient-primary);
+                    z-index: 9999;
+                    transition: width 0.25s ease;
+                `;
+                document.body.appendChild(progressBar);
+            } else {
+                progressBar.style.width = scrollPercent + '%';
+            }
+        });
+
+        // Add loading animation for images
+        document.querySelectorAll('.gallery-image').forEach(img => {
+            img.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        // Mobile menu close on link click
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                }
+            });
+        });
+
+        // Add touch swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left - next slide
+                $('#heroCarousel').trigger('next.owl.carousel');
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swipe right - previous slide
+                $('#heroCarousel').trigger('prev.owl.carousel');
+            }
+        }
+
+        // Performance optimization - lazy loading for carousel images
+        const observerLazy = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const lazyElement = entry.target;
+                    lazyElement.classList.add('loaded');
+                    observerLazy.unobserve(lazyElement);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            observerLazy.observe(el);
+        });
+    </script>
+
+</body>
+</html>
